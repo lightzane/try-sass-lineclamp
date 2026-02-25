@@ -4,7 +4,7 @@
 import axios from 'axios'
 
 export async function hello() {
-  const name = (document.title = 'Express + Vite + TypeScript')
+  const name = (document.title = 'Sass and Line Clamp Example')
 
   const result = await axios.post('/api/hello', {
     name,

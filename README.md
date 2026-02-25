@@ -1,14 +1,28 @@
-# Express Vite TypeScript
+# Try Sass Line Clamp
 
-All-in-one app for Express with Vite dev server to serve static html and TS files.
-
-If you want to quickly build tests/mini POC/demo between client and server (Node.js / Express) but still want to use TypeScript then this is the right setup for you!
-
-This setup enables you to share TypeScript files (_e.g. general utils_) seamlessly between the client and server. When sharing code, ensure it uses only JavaScript features that are available in both browser and Node.js environments. For example, avoid using Node.js-specific objects like `Buffer` or browser-specific objects like `window` in shared files.
+Reviewing how to make multiple `.line-clamp-n` with `sass-embedded` and `Vite`.
 
 ## Getting Started
 
 ```bash
 pnpm install
 pnpm dev
+```
+
+[**`styles.scss`**](public\styles.scss)
+
+```scss
+@mixin line-clamp($lines) {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lines;
+  line-clamp: $lines;
+}
+
+@for $i from 1 through 5 {
+  .line-clamp-#{$i} {
+    @include line-clamp($i);
+  }
+}
 ```

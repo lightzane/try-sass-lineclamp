@@ -1,0 +1,15 @@
+@mixin line-clamp($lines) {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lines;
+  line-clamp: $lines;
+}
+
+@for $i from 1 through 5 {
+  .line-clamp-#{$i} {
+    @include line-clamp($i);
+  }
+}
+
+
